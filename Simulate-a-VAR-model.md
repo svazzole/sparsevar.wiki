@@ -8,14 +8,14 @@ Usage
 simulateVAR(N, p, nobs, rho, sparsity, mu, method, covariance)
 ```
 where the parameters are
-* `N`:
-* `p`:
-* `nobs`:
-* `rho`:
-* `sparsity`:
-* `mu`:
-* `method`:
-* `covariance`:
+* `N`: the dimension of the VAR model (default `N = 100`);
+* `p`: the order of the VAR model (default `p = 1`);
+* `nobs`: the number of observation for the series (default `nobs = 250`);
+* `rho`: [...];
+* `sparsity`: the percentage of non-zero elements in every matrix of the model (default `sparsity = 0.05`);
+* `mu`: a N vector for the mean of the process (default `mu = 0`);
+* `method`: (default ``);
+* `covariance`: (default `covariance = "Toeplitz"`).
 
 First we initialize the random seed to 0:
 ```{r}
