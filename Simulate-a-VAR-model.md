@@ -1,7 +1,3 @@
-In the following we will see how to create a (random) VAR model that can be used for testing pourposes.
-
-***
-
 The function that can be used to create a VAR process of any order is `simulateVAR`.
 
 ## Usage
@@ -19,8 +15,9 @@ where the parameters are
 * `method`: the distribution used to generate the non-zero entries for the matrices of the VAR. Possible values are `normal, bimodal` (default `method = "normal"`);
 * `covariance`: the type of variance/covariance matrix for the process. Possible values are: `block1, block2, Toeplitz, Wishart, diagonal`(default `covariance = "Toeplitz"`).
 
-### Example
+## Example
 
+In the following we will see how to create a (random) VAR model that can be used for testing pourposes.
 First we initialize the random seed to 0:
 ```{r}
 set.seed(0)
