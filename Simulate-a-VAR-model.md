@@ -14,8 +14,8 @@ where the parameters are
 * `rho`: [...];
 * `sparsity`: the percentage of non-zero elements in every matrix of the model (default `sparsity = 0.05`);
 * `mu`: a N vector for the mean of the process (default `mu = 0`);
-* `method`: (default ``);
-* `covariance`: (default `covariance = "Toeplitz"`).
+* `method`: the distribution used to generate the non-zero entries for the matrices of the VAR. Possible values are `normal, bimodal` (default `method = "normal"`);
+* `covariance`: the type of variance/covariance matrix for the process. Possible values are: `block1, block2, Toeplitz, Wishart, diagonal`(default `covariance = "Toeplitz"`).
 
 First we initialize the random seed to 0:
 ```{r}
