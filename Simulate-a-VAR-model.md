@@ -3,7 +3,7 @@ The function that can be used to create a VAR process of any order is `simulateV
 ## Usage
 
 ```{r}
-simulateVAR(N, p, nobs, rho, sparsity, mu, method, covariance)
+simulateVAR(N = 100, p = 1, nobs = 250, rho = 0.5, sparsity = 0.05, mu = 0, method = "normal", covariance = "Toeplitz")
 ```
 where the parameters are
 * `N`: the dimension of the VAR model (default `N = 100`);
