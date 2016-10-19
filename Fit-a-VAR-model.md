@@ -2,6 +2,10 @@ How to fit a VAR(p) model using the function `fitVAR`.
 
 ## Usage
 
+```{r}
+fitVAR(data, p = 1, penalty = "ENET", method = "cv", ...)
+```
+
 ## Example
 
 First we simulate a VAR(4) model with `sparsity = 0.1`.
