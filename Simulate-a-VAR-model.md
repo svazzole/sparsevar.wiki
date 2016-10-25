@@ -1,4 +1,4 @@
-The function that can be used to create a VAR process of any order is `simulateVAR`.
+This function can (and should) be used to generate a VAR process of any order.
 
 ## Usage
 
@@ -9,9 +9,9 @@ where the parameters are
 * `N`: the dimension of the VAR model (default `N = 100`);
 * `p`: the order of the VAR model (default `p = 1`);
 * `nobs`: the number of observation for the series (default `nobs = 250`);
-* `rho`: [...];
+* `rho`: the intensity of the variance/covariance matrix;
 * `sparsity`: the percentage of non-zero elements in every matrix of the model (default `sparsity = 0.05`);
-* `mu`: a N vector for the mean of the process (default `mu = 0`);
+* `mu`: an N vector for the mean of the process (default `mu = 0`);
 * `method`: the distribution used to generate the non-zero entries for the matrices of the VAR. Possible values are `normal, bimodal` (default `method = "normal"`);
 * `covariance`: the type of variance/covariance matrix for the process. Possible values are: `block1, block2, Toeplitz, Wishart, diagonal`(default `covariance = "Toeplitz"`).
 
@@ -21,10 +21,10 @@ The output of the command
 ```{r}
 sim <- simulateVAR()
 ```
-is an S3 object (or, if you want, a list) containing the following elements:
+is an S3 object (or, if you want, a list), with `attr(*, "class") = "var"` and `attr(*, "type") = "simulation"`, containing the following elements:
 
 * `A`: it is a list of `p` square matrices of dimension `N`;
-* `series`: a `nobs x N` matrix containing the simulated series;
+* `series`: an `nobs x N` matrix containing the simulated series;
 * `sigma`: the variance/covariance matrix of the process;
 * `noises`: the `nobs x N` matrix of the errors.
 
