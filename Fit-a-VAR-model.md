@@ -16,7 +16,7 @@ The possible parameters are:
 
 ### Global options
 * `scale`: logical. If `TRUE` rescales the data;
-* `threshold`: `TRUE` or `FALSE`;
+* `threshold`: `TRUE` or `FALSE`; the default value is `FALSE`.
 
 ### Method options
 
@@ -78,3 +78,25 @@ plotMatrix(fit$sigma)
 ```
 ![vcovSim](images/vcovSim.png)
 ![vcovFit](images/vcovFit.png)
+
+## Threshold Usage
+
+Let's use the same simulation of the previous example to see how the option `threshold = TRUE` works.
+
+```{r}
+fit_Thresh <- fitVAR(sim$series, p = 3, penalty = "ENET", method = "cv", threshold = TRUE)
+plotComparisonVAR(fit, fit_Thresh)
+```
+![fitVSfit_Thresh](images/fitVSfit_Thresh.png)
+
+In the image above we can notice the difference of the estimated VAR with `threshold = FALSE` (first row) and the fitted VAR with `threshold = TRUE` (second row). All the coefficients of the matrices with absolute value smaller than the threshold are set to zero. The value of the threshold is
+
+![threshold_formula](images/threshold_formula.jpg)
+
+where p and K are the order and the dimension of the VAR respectively and N is the number of observations.
+Let us compare the simulated VAR with the thresholded one.
+
+```{r}
+plotComparisonVAR(sim, fit_Thresh)
+```
+![simVSfit_Thresh](images/simVSfit_Thresh.png)
