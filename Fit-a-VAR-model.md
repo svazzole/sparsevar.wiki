@@ -67,7 +67,7 @@ sim <- simulateVAR(N = 20, p = 3, sparsity = 0.1)
 Then we estimate a VAR(4) model using the data we have created before:
 ```{r}
 fit <- fitVAR(sim$series, p = 3, penalty = "ENET", method = "cv")
-plotComparisonVAR(sim, fit)
+plotVAR(sim, fit)
 ```
 ![fitVAR3](images/fitVAR3.png)
 
@@ -85,7 +85,7 @@ Let's use the same simulation of the previous example to see how the option `thr
 
 ```{r}
 fit_Thresh <- fitVAR(sim$series, p = 3, penalty = "ENET", method = "cv", threshold = TRUE)
-plotComparisonVAR(fit, fit_Thresh)
+plotVAR(fit, fit_Thresh)
 ```
 ![fitVSfit_Thresh](images/fitVSfit_Thresh.png)
 
@@ -97,6 +97,6 @@ where p and K are the order and the dimension of the VAR respectively and N is t
 Let us compare the simulated VAR with the thresholded one.
 
 ```{r}
-plotComparisonVAR(sim, fit_Thresh)
+plotVAR(sim, fit_Thresh)
 ```
 ![simVSfit_Thresh](images/simVSfit_Thresh.png)
