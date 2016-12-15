@@ -59,12 +59,12 @@ An object of the class `var` with type `fit`, containing:
 
 ## Example
 
-First we simulate a VAR(4) model with `sparsity = 0.1`.
+First we simulate a VAR(3) model with `sparsity = 0.1`.
 ```{r}
 set.seed(10101)
 sim <- simulateVAR(N = 20, p = 3, sparsity = 0.1)
 ```
-Then we estimate a VAR(4) model using the data we have created before:
+Then we estimate a VAR(3) model using the data we have created before:
 ```{r}
 fit <- fitVAR(sim$series, p = 3, penalty = "ENET", method = "cv")
 plotVAR(sim, fit)
