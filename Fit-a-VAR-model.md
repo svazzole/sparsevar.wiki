@@ -2,7 +2,7 @@ How to fit a VAR(p) model using the function `fitVAR`.
 
 ## Usage
 
-```{r}
+```r
 fitVAR(data, p = 1, penalty = "ENET", method = "cv", ...)
 ```
 
@@ -61,19 +61,19 @@ An S3 object of the class `var` with type `fit`, containing:
 ## Example
 
 First we simulate a VAR(3) model with `sparsity = 0.1`.
-```{r}
+```r
 set.seed(10101)
 sim <- simulateVAR(N = 20, p = 3, sparsity = 0.1)
 ```
 Then we estimate a VAR(3) model using the data we have created before:
-```{r}
+```r
 fit <- fitVAR(sim$series, p = 3, penalty = "ENET", method = "cv")
 plotVAR(sim, fit)
 ```
 ![fitVAR3](images/fitVAR3.png)
 
 Let's check the variance/covariance of the residuals:
-```{r}
+```r
 plotMatrix(sim$sigma)
 plotMatrix(fit$sigma)
 ```
@@ -84,7 +84,7 @@ plotMatrix(fit$sigma)
 
 Let's use the same simulation of the previous example to see how the option `threshold = TRUE` works.
 
-```{r}
+```r
 fit_Thresh <- fitVAR(sim$series, p = 3, penalty = "ENET", method = "cv", threshold = TRUE)
 plotVAR(fit, fit_Thresh)
 ```
@@ -97,7 +97,7 @@ In the image above we can notice the difference of the estimated VAR with `thres
 where p and K are the order and the dimension of the VAR respectively and N is the number of observations.
 Let us compare the simulated VAR with the thresholded one.
 
-```{r}
+```r
 plotVAR(sim, fit_Thresh)
 ```
 ![simVSfit_Thresh](images/simVSfit_Thresh.png)

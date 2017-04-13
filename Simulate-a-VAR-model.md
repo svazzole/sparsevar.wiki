@@ -2,7 +2,7 @@ This function can (and should) be used to generate a VAR process of any order.
 
 ## Usage
 
-```{r}
+```r
 simulateVAR(N = 100, p = 1, nobs = 250, rho = 0.5, sparsity = 0.05, mu = 0, method = "normal", covariance = "Toeplitz")
 ```
 where the parameters are
@@ -18,7 +18,7 @@ where the parameters are
 ## Output
 
 The output of the command
-```{r}
+```r
 sim <- simulateVAR()
 ```
 is an S3 object (or, if you want, a list), with `attr(*, "class") = "var"` and `attr(*, "type") = "simulation"`, containing the following elements:
@@ -33,14 +33,14 @@ is an S3 object (or, if you want, a list), with `attr(*, "class") = "var"` and `
 In the following we will see how to create a (random) VAR model that can be used for testing pourposes.
 First we initialize the random seed to 0 and then we create a VAR(2) model with dimension `N = 35`, `sparsity = 0.25` and `covariance = "block2"`.
 
-```{r}
+```r
 set.seed(0)
 sim <- simulateVAR(N = 35, p = 2, sparsity = 0.25, covariance = "block2")
 ```
 
 To see the results, simply plot the VAR matrices and the variance/covariance matrix.
 
-```{r}
+```r
 plotVAR(sim)
 plotMatrix(sim$sigma)
 ```
