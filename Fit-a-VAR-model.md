@@ -15,10 +15,11 @@ The possible parameters are:
 * `...`: other options that can be global or depend on the method or the penalty used.
 
 ### Global options
-* `scale`: logical. If `TRUE` rescales the data;
+* `scale`: logical. If `TRUE` rescales the data; default value is `FALSE`.
 * `threshold`: `TRUE` or `FALSE`; the default value is `FALSE`.
+* `thresholdType`: `"hard"` or `"soft"`; the default value is `"soft"`.
 
-### Method options
+### Options depending on the method
 
 #### CV options
 * `nfolds`: number of folds in the cross validation (only for `method = "cv"`);
@@ -32,7 +33,7 @@ The possible parameters are:
 * `leaveOut`: number of observations to leave out (only for `method = "timeSlice"`);
 * `horizon`: the horizon to use for estimating mse/mae (default = 1).
 
-### Penalty options
+### Options depending on the penalty used
 
 #### LASSO
 * `alpha`: a value in `[0,1]`. `0` is Ridge regression, `1` is LASSO (default);
@@ -43,7 +44,7 @@ The possible parameters are:
 
 ## Output
 
-An object of the class `var` with type `fit`, containing:
+An S3 object of the class `var` with type `fit`, containing:
 
 * `mu`: the estimated vector mean of the process;
 * `A`: a list containing the `p` estimated matrices of the VAR model;
