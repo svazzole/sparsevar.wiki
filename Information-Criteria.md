@@ -1,4 +1,3 @@
-## Information Criteria
 
 In the package there is the possibility to perform model selection (i.e. the VAR order) using three information criteria: AIC, BIC and Hannan-Quinn.
 
