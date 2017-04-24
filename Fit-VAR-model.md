@@ -23,6 +23,7 @@ The possible parameters are:
 
 #### CV options
 * `nfolds`: number of folds in the cross validation (only for `method = "cv"`);
+* `foldsIDs`: fix the IDs of the folds (during the cross validation), in crescent order (`TRUE` or `FALSE` (default));
 * `nlambda`: the number of lambdas to use in the cross validation (default = 100);
 * `type.measure`: `"mae"` or `"mse"` (default). The measure to be used in cross validation;
 * `lambda`: the lambda to use after the cross validation. Possible values are `"lambda.min"` or `"lambda.1se"`.  
