@@ -9,5 +9,5 @@ or time slicing. When using ENET it is possible to estimate VAR(1) of dimension 
 to 200, while when using one of the other two is better not to go beyond 50. When
 estimating a VAR(p) model then the limits (for the dimension of the VAR model) are 
 roughly 200/p and 50/p, respectively.
-The author and the manteiner of `sparsevar` package is Simone Vazzoler. 
+The author and mantainer of `sparsevar` package is Simone Vazzoler. 
 This wiki describes the usage of `sparsevar` in R.
